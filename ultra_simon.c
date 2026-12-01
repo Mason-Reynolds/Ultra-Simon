@@ -762,14 +762,16 @@ void ReactionGame()
 
             if (totalTim <= ScoreTime)
             {
-                sprintf(buf, "Time: %u", totalTim);
+                sprintf(buf, "%u", totalTim);
                 score++;
-                sprintf(buf2, "Score: %u", score);
+                sprintf(buf2, "%u", score);
 
                 // Actual display
-                drawText(10, 60, buf, ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 60, "Your time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(10, 80, buf, ST7735_WHITE, ST7735_BLACK, 1);
                 sleep_ms(1000);
-                drawText(10, 100, buf2, ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 100, "Score:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(10, 120, buf2, ST7735_WHITE, ST7735_BLACK, 1);
                 sleep_ms(4000);
                 // Keep 80% of the remaining gap to 200 ms after each success.
                 ScoreTime = 200000u + (ScoreTime - 200000u) * 4u / 5u;
@@ -777,6 +779,7 @@ void ReactionGame()
             else if(totalTim >ScoreTime){
                 sprintf(buf, "%u", totalTim);
                 sprintf(buf2, "%u", ScoreTime);
+                fillScreen(ST7735_BLACK);
                 drawText(10, 60, "Your Time:", ST7735_WHITE, ST7735_BLACK, 1);
                 drawText(10, 80, buf, ST7735_WHITE, ST7735_BLACK, 1);
                 drawText(10, 100, "Expected Time:", ST7735_WHITE, ST7735_BLACK, 1);
@@ -840,6 +843,7 @@ void ReactionGame()
         }
     }
 }
+
 
 
 void hiScores()
