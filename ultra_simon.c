@@ -742,6 +742,16 @@ void ReactionGame()
                     // Keep 80% of the remaining gap to 200 ms after each success.
                     ScoreTime = 200000u + (ScoreTime - 200000u) * 4u / 5u;
                 }
+                    else if(totalTim >ScoreTime){
+                sprintf(buf, "%u", totalTim);
+                sprintf(buf2, "%u", ScoreTime);
+                drawText(10, 60, "Your Time:", ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 80, buf, ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 100, "Expected Time:", ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 120, buf2, ST7735_WHITE, ST7735_BLACK, 2);
+                sleep_ms(4000);
+                wrong = true;
+            }
                 else
                 {
                     wrong = true;
