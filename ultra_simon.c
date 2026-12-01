@@ -28,6 +28,7 @@
 #define TCLK_GP 10
 #define SPK_GP 0
 #define BUTTON_NOTE_MS 120u
+#define RHYTHM_DEBOUNCE_US 20000u
 #define PWM_DIVIDER 64u
 #define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))
 
@@ -370,6 +371,7 @@ void mainSimon()
 // Include the reaction time game here
 void timinSimon()
 {
+    gpio_set_irq_enabled(YB_GP, GPIO_IRQ_EDGE_RISE, false);
     drawText(5, 10, "Welcome To", ST7735_WHITE, ST7735_BLACK, 2);
     sleep_ms(500);
     drawText(5, 30, "EDUARDO", ST7735_CYAN, ST7735_BLACK, 2);
@@ -430,24 +432,59 @@ void timinSimon()
 
         for (int i = 0; i < round; ++i)
         {
+            while (!gpio_get(YB_GP) && !gpio_get(RST_GP))
+            {
+                sleep_us(500);
+            }
 
-            while (!gpio_get(YB_GP) && !gpio_get(RST_GP)){}
-
-            if (gpio_get(RST_GP)){
+            if (gpio_get(RST_GP))
+            {
+                sound_stop();
+                gpio_set_irq_enabled(YB_GP, GPIO_IRQ_EDGE_RISE, true);
                 return;
             }
 
-            if (gpio_get(YB_GP))
+            uint64_t press_candidate = 0;
+            while (true)
             {
-                sound_button_play(2, 0);
-                riseTim = time_us_64();
-                sleep_ms(10);
+                uint64_t now = time_us_64();
+                if (gpio_get(YB_GP))
+                {
+                    if (press_candidate == 0)
+                        press_candidate = now;
+                    else if (now - press_candidate >= RHYTHM_DEBOUNCE_US)
+                        break;
+                }
+                else
+                {
+                    press_candidate = 0;
+                }
+                sleep_us(500);
             }
-            while (gpio_get(YB_GP))
+
+            riseTim = press_candidate;
+            sound_button_play(2, 0);
+
+            uint64_t release_candidate = 0;
+            while (true)
             {
+                uint64_t now = time_us_64();
+                if (!gpio_get(YB_GP))
+                {
+                    if (release_candidate == 0)
+                        release_candidate = now;
+                    else if (now - release_candidate >= RHYTHM_DEBOUNCE_US)
+                        break;
+                }
+                else
+                {
+                    release_candidate = 0;
+                }
+                sleep_us(500);
             }
+
+            fallTim = release_candidate;
             sound_stop();
-            fallTim = time_us_64();
 
             totalTim = fallTim - riseTim;
 
@@ -514,9 +551,12 @@ void timinSimon()
             sleep_ms(3000);
             fillScreen(ST7735_BLACK);
             THigh = 25;
+            sound_stop();
+            gpio_set_irq_enabled(YB_GP, GPIO_IRQ_EDGE_RISE, true);
             return;
         }
     }
+    gpio_set_irq_enabled(YB_GP, GPIO_IRQ_EDGE_RISE, true);
 }
 
 void resetReaction()
