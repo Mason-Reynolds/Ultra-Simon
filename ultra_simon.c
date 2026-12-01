@@ -748,6 +748,7 @@ void ReactionGame()
             gpio_put(BL_GP, 0);
             gpio_put(YL_GP, 0);
             gpio_put(RL_GP, 0);
+            fillScreen(ST7735_BLACK);
 
             totalTim = fallTim - riseTim;
             if (totalTim > slowestTime)
