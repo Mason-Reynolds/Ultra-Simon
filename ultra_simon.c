@@ -595,7 +595,7 @@ void resetReaction()
     wrong = false;
 }
 
-void ReactionGame()
+void reactionGame()
 {
     fillScreen(ST7735_BLACK);
     drawText(5, 10, "Welcome To", ST7735_WHITE, ST7735_BLACK, 2);
@@ -934,7 +934,7 @@ int main()
         if (gpio_get(GB_GP))
         {
             resetReaction();
-            ReactionGame();
+            reactionGame();
             fillScreen(ST7735_BLACK);
         }
     }
