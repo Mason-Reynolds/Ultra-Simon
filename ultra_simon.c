@@ -595,7 +595,7 @@ void ReactionGame()
     riseTim = 0;
     fallTim = 0;
     totalTim = 0;
-    bool didReset;
+    
 
     uint64_t ScoreTime = 1000000; // 1 s initial window, approaches 200 ms
 
@@ -640,6 +640,7 @@ void ReactionGame()
                     gpio_put(GL_GP, 0);
                     gpio_put(RL_GP, 0);
                     gpio_put(YL_GP, 0);
+                    while(!gpio_get(BB_GP)&&!gpio_get(GB_GP)&&!gpio_get(YB_GP)&&!gpio_get(RB_GP)&&!gpio_get(RST_GP)){}
                     if (gpio_get(BB_GP))
                     {
                         // Sucess
@@ -653,6 +654,7 @@ void ReactionGame()
                     gpio_put(BL_GP, 0);
                     gpio_put(YL_GP, 0);
                     gpio_put(RL_GP, 0);
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP)){}
                     if (gpio_get(GB_GP))
                     {
                         // Success
@@ -666,6 +668,7 @@ void ReactionGame()
                     gpio_put(BL_GP, 0);
                     gpio_put(GL_GP, 0);
                     gpio_put(YL_GP, 0);
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP)){}
                     if (gpio_get(RB_GP))
                     {
                         // Success
@@ -679,6 +682,7 @@ void ReactionGame()
                     gpio_put(BL_GP, 0);
                     gpio_put(GL_GP, 0);
                     gpio_put(RL_GP, 0);
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP)){}
                     if (gpio_get(YB_GP))
                     {
                         // Succcess
@@ -700,12 +704,10 @@ void ReactionGame()
                     received = true;
                     fallTim = riseTim + ScoreTime + 1;
                 }
-
-                // Upon sucess, increment score
-                //
-            }
-            if(gpio_get(RST_GP)){
-                   return;
+                if (gpio_get(RST_GP))
+                {
+                    return;
+                }
             }
 
             while (gpio_get(BB_GP) || gpio_get(GB_GP) || gpio_get(YB_GP) || gpio_get(RB_GP)){}
@@ -716,20 +718,21 @@ void ReactionGame()
             gpio_put(RL_GP, 0);
 
             totalTim = fallTim - riseTim;
-            if(!didReset){
+            if (totalTim > slowestTime)
+            {
+                slowestTime = totalTim;
+            }
+            if (totalTim < fastestTime)
+            {
+                fastestTime = totalTim;
+            }
+            
                 if (totalTim <= ScoreTime)
                 {
                     sprintf(buf, "Time: %u", totalTim);
                     score++;
                     sprintf(buf2, "Score: %u", score);
-                    if (totalTim > slowestTime)
-                    {
-                        slowestTime = totalTim;
-                    }
-                    if (totalTim < fastestTime)
-                    {
-                        fastestTime = totalTim;
-                    }
+                    
     
                     // Actual display
                     drawText(10, 60, buf, ST7735_WHITE, ST7735_BLACK, 2);
@@ -793,7 +796,7 @@ void ReactionGame()
             }
         }
     }
-}
+
 
 void hiScores(){
     fillScreen(ST7735_BLACK);
