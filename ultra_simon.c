@@ -888,11 +888,15 @@ int main()
     TFT_BlackTab_Initialize();
     setTextWrap(true);
     fillScreen(ST7735_BLACK);
+    fallTim = time_us_32();
     drawText(5, 10, "Welcome to", ST7735_WHITE, ST7735_BLACK, 1);
     drawText(5, 20, "RECREATION LAD", ST7735_WHITE, ST7735_BLACK, 1);
     drawText(5, 50, "Press any button to start", ST7735_WHITE, ST7735_BLACK, 1);
     while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)&& !gpio_get(RST_GP)){}
-    srand((uint)time_us_32);
+    riseTim = time_us_32();
+    totalTim = riseTim - fallTim;
+    srand((uint)totalTim);
+    fillScreen(ST7735_BLACK);
     while (true)
     {
         drawText(5, 10, "RECREATION LAD", ST7735_WHITE, ST7735_BLACK, 1);
