@@ -212,41 +212,41 @@ void mainSimon()
             {
                 gpio_put(BL_GP, 1);
                 drawText(5, 50, "BLUE", ST7735_BLUE, ST7735_BLACK, 2);
-                sound_button_play(0, 500);
-                sleep_ms(500);
+                sound_button_play(0, 300);
+                sleep_ms(300);
                 gpio_put(BL_GP, 0);
                 fillScreen(ST7735_BLACK);
-                sleep_ms(200);
+                sleep_ms(100);
             }
             else if (currSeq[i] == 1)
             {
                 gpio_put(GL_GP, 1);
                 drawText(5, 50, "GREEN", ST7735_GREEN, ST7735_BLACK, 2);
-                sound_button_play(1, 500);
-                sleep_ms(500);
+                sound_button_play(1, 300);
+                sleep_ms(300);
                 gpio_put(GL_GP, 0);
                 fillScreen(ST7735_BLACK);
-                sleep_ms(200);
+                sleep_ms(100);
             }
             else if (currSeq[i] == 2)
             {
                 gpio_put(RL_GP, 1);
                 drawText(5, 50, "RED", ST7735_RED, ST7735_BLACK, 2);
-                sound_button_play(3, 500);
-                sleep_ms(500);
+                sound_button_play(3, 300);
+                sleep_ms(300);
                 gpio_put(RL_GP, 0);
                 fillScreen(ST7735_BLACK);
-                sleep_ms(200);
+                sleep_ms(100);
             }
             else if (currSeq[i] == 3)
             {
                 gpio_put(YL_GP, 1);
                 drawText(5, 50, "YELLOW", ST7735_YELLOW, ST7735_BLACK, 2);
-                sound_button_play(2, 500);
-                sleep_ms(400);
+                sound_button_play(2, 300);
+                sleep_ms(300);
                 gpio_put(YL_GP, 0);
                 fillScreen(ST7735_BLACK);
-                sleep_ms(200);
+                sleep_ms(100);
             }
         }
 
@@ -270,7 +270,9 @@ void mainSimon()
                     wrong = true;
                     // break;
                 }
+                sleep_ms(10);
             }
+            while (gpio_get(BB_GP)){}
             if (gpio_get(GB_GP))
             {
                 if (currSeq[i] == 1)
@@ -281,7 +283,9 @@ void mainSimon()
                     wrong = true;
                     // break;
                 }
+                sleep_ms(10);
             }
+            while (gpio_get(GB_GP)){}
             if (gpio_get(RB_GP))
             {
                 if (currSeq[i] == 2)
@@ -292,7 +296,9 @@ void mainSimon()
                     wrong = true;
                     // break;
                 }
+                sleep_ms(10);
             }
+            while (gpio_get(RB_GP)){}
             if (gpio_get(YB_GP))
             {
                 if (currSeq[i] == 3)
@@ -303,13 +309,15 @@ void mainSimon()
                     wrong = true;
                     // break;
                 }
+                sleep_ms(10);
             }
+            while (gpio_get(YB_GP)){}
             if (wrong == true)
             {
                 break;
             }
 
-            sleep_ms(250);
+            sleep_ms(100);
         }
         if (wrong == true)
         {
@@ -531,7 +539,7 @@ void timinSimon()
 
             while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)){}
             if(round-1 > THigh){
-                THigh = round-1;
+                THigh = round;
             }
             wrong = false;
             break;
@@ -605,6 +613,7 @@ void ReactionGame()
             {
             }
             sleep_ms(500);
+            fillScreen(ST7735_BLACK);
             drawText(10, 60, "5", ST7735_BLUE, ST7735_BLACK, 2);
             sleep_ms(500);
             drawText(10, 60, "4", ST7735_GREEN, ST7735_BLACK, 2);
@@ -792,7 +801,7 @@ void hiScores(){
         drawText(5, 20, "Simon Cowell", ST7735_YELLOW, ST7735_BLACK, 1);
         sprintf(buf, "Score: %d", SHigh);
         drawText(5, 30, buf, ST7735_YELLOW, ST7735_BLACK, 1);
-        drawText(5, 50, "Eduard Bros", ST7735_RED, ST7735_BLACK, 1);
+        drawText(5, 50, "Eduardo Bros", ST7735_RED, ST7735_BLACK, 1);
         sprintf(buf, "Score: %d", THigh);
         drawText(5, 60, buf, ST7735_RED, ST7735_BLACK, 1);
         drawText(5, 80, "Monkey Kong", ST7735_GREEN, ST7735_BLACK, 1);
@@ -803,6 +812,7 @@ void hiScores(){
         drawText(5, 120, buf, ST7735_BLUE, ST7735_BLACK, 1);
         while (!gpio_get(RST_GP)){}
         if(gpio_get(RST_GP)){
+            fillScreen(ST7735_BLACK);
             return;
         }
 }
@@ -855,6 +865,7 @@ int main()
         }
         if (gpio_get(BB_GP))
         {
+            LHigh += 1;
             hiScores();
         }
         if (gpio_get(GB_GP))
