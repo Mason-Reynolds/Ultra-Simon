@@ -175,8 +175,6 @@ static void sound_button_play(uint8_t button, uint16_t duration_ms)
         button_alarm = add_alarm_in_ms(duration_ms, stop_button_tone, NULL, true);
 }
 
-
-
 // Include the main Simon game here
 void mainSimon()
 {
@@ -188,7 +186,9 @@ void mainSimon()
     sleep_ms(500);
     drawText(5, 70, "Press any button to play.", ST7735_MAGENTA, ST7735_BLACK, 1);
 
-    while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)){}
+    while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP))
+    {
+    }
 
     fillScreen(ST7735_BLACK);
 
@@ -254,11 +254,14 @@ void mainSimon()
         {
             drawText(5, 50, "Your Turn:", ST7735_CYAN, ST7735_BLACK, 2);
 
-            while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RST_GP)){}
+            while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RST_GP))
+            {
+            }
 
-            if (gpio_get(RST_GP)){
-                    return;
-                }
+            if (gpio_get(RST_GP))
+            {
+                return;
+            }
 
             if (gpio_get(BB_GP))
             {
@@ -272,7 +275,9 @@ void mainSimon()
                 }
                 sleep_ms(10);
             }
-            while (gpio_get(BB_GP)){}
+            while (gpio_get(BB_GP))
+            {
+            }
             if (gpio_get(GB_GP))
             {
                 if (currSeq[i] == 1)
@@ -285,7 +290,9 @@ void mainSimon()
                 }
                 sleep_ms(10);
             }
-            while (gpio_get(GB_GP)){}
+            while (gpio_get(GB_GP))
+            {
+            }
             if (gpio_get(RB_GP))
             {
                 if (currSeq[i] == 2)
@@ -298,7 +305,9 @@ void mainSimon()
                 }
                 sleep_ms(10);
             }
-            while (gpio_get(RB_GP)){}
+            while (gpio_get(RB_GP))
+            {
+            }
             if (gpio_get(YB_GP))
             {
                 if (currSeq[i] == 3)
@@ -311,7 +320,9 @@ void mainSimon()
                 }
                 sleep_ms(10);
             }
-            while (gpio_get(YB_GP)){}
+            while (gpio_get(YB_GP))
+            {
+            }
             if (wrong == true)
             {
                 break;
@@ -333,7 +344,7 @@ void mainSimon()
             drawText(5, 90, "the massive eyes.", ST7735_RED, ST7735_BLACK, 1);
             drawText(15, 110, "-Simon Cowell", ST7735_RED, ST7735_BLACK, 1);
 
-            round -=1;
+            round -= 1;
 
             sprintf(buf, "Score: %d", round);
 
@@ -349,17 +360,20 @@ void mainSimon()
             gpio_put(GL_GP, 0);
             gpio_put(YL_GP, 0);
             wrong = false;
-            
 
-            while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)){}
+            while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP))
+            {
+            }
             fillScreen(ST7735_BLACK);
-            if(round > SHigh){
+            if (round > SHigh)
+            {
                 SHigh = round;
             }
             break;
         }
 
-        else if(wrong != true){
+        else if (wrong != true)
+        {
             drawText(5, 50, "Good, Next", ST7735_MAGENTA, ST7735_BLACK, 2);
             sleep_ms(1000);
             fillScreen(ST7735_BLACK);
@@ -388,8 +402,10 @@ void timinSimon()
     sleep_ms(500);
     drawText(5, 70, "Press any button to play.", ST7735_MAGENTA, ST7735_BLACK, 1);
 
-    while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)){}
-    
+    while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP))
+    {
+    }
+
     for (int k = 0; k < 25; ++k)
     {
         currSeq[k] = rand() % 3; // fill the sequence queue with 50 randomly selected time lengths from a set of 3
@@ -521,7 +537,7 @@ void timinSimon()
             drawText(5, 40, "song of all time.", ST7735_RED, ST7735_BLACK, 1);
             drawText(15, 60, "-Simon Cowell", ST7735_RED, ST7735_BLACK, 1);
 
-            round -=1;
+            round -= 1;
 
             sprintf(buf, "Score: %d", round);
 
@@ -537,18 +553,21 @@ void timinSimon()
             gpio_put(GL_GP, 0);
             gpio_put(YL_GP, 0);
 
-            while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)){}
-            if(round-1 > THigh){
+            while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP))
+            {
+            }
+            if (round - 1 > THigh)
+            {
                 THigh = round;
             }
             wrong = false;
             break;
         }
-        else if(wrong == false){
+        else if (wrong == false)
+        {
             fillScreen(ST7735_BLACK);
             drawText(5, 50, "Good, Next", ST7735_CYAN, ST7735_BLACK, 2);
             sleep_ms(800);
-
         }
         // print round
         if (round == 25)
@@ -577,15 +596,17 @@ void resetReaction()
 void ReactionGame()
 {
     fillScreen(ST7735_BLACK);
-        drawText(5, 10, "Welcome To", ST7735_WHITE, ST7735_BLACK, 2);
-        sleep_ms(500);
-        drawText(5, 30, "MONKEY", ST7735_CYAN, ST7735_BLACK, 2);
-        sleep_ms(100);
-        drawText(5, 50, "KONG!", ST7735_CYAN, ST7735_BLACK, 2);
-        sleep_ms(500);
-        drawText(5, 70, "Press any button to play.", ST7735_MAGENTA, ST7735_BLACK, 1);
-        while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)){}
-        fillScreen(ST7735_BLACK);
+    drawText(5, 10, "Welcome To", ST7735_WHITE, ST7735_BLACK, 2);
+    sleep_ms(500);
+    drawText(5, 30, "MONKEY", ST7735_CYAN, ST7735_BLACK, 2);
+    sleep_ms(100);
+    drawText(5, 50, "KONG!", ST7735_CYAN, ST7735_BLACK, 2);
+    sleep_ms(500);
+    drawText(5, 70, "Press any button to play.", ST7735_MAGENTA, ST7735_BLACK, 1);
+    while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP))
+    {
+    }
+    fillScreen(ST7735_BLACK);
 
     uint8_t score = 0;             // The number of rounds completed
     uint8_t type = 1;              // If multiple game modes are used, this can designate them.
@@ -595,20 +616,19 @@ void ReactionGame()
     riseTim = 0;
     fallTim = 0;
     totalTim = 0;
-    
 
     uint64_t ScoreTime = 1000000; // 1 s initial window, approaches 200 ms
 
     while (started)
     {
-        
+
         resetReaction();
         if (type == 1)
         {
 
             // General game loop:
             // Leadup
-            //didReset = false;
+            // didReset = false;
             while (gpio_get(BB_GP) || gpio_get(GB_GP) || gpio_get(YB_GP) || gpio_get(RB_GP))
             {
             }
@@ -640,7 +660,9 @@ void ReactionGame()
                     gpio_put(GL_GP, 0);
                     gpio_put(RL_GP, 0);
                     gpio_put(YL_GP, 0);
-                    while(!gpio_get(BB_GP)&&!gpio_get(GB_GP)&&!gpio_get(YB_GP)&&!gpio_get(RB_GP)&&!gpio_get(RST_GP)){}
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP))
+                    {
+                    }
                     if (gpio_get(BB_GP))
                     {
                         // Sucess
@@ -654,7 +676,9 @@ void ReactionGame()
                     gpio_put(BL_GP, 0);
                     gpio_put(YL_GP, 0);
                     gpio_put(RL_GP, 0);
-                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP)){}
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP))
+                    {
+                    }
                     if (gpio_get(GB_GP))
                     {
                         // Success
@@ -668,7 +692,9 @@ void ReactionGame()
                     gpio_put(BL_GP, 0);
                     gpio_put(GL_GP, 0);
                     gpio_put(YL_GP, 0);
-                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP)){}
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP))
+                    {
+                    }
                     if (gpio_get(RB_GP))
                     {
                         // Success
@@ -682,7 +708,9 @@ void ReactionGame()
                     gpio_put(BL_GP, 0);
                     gpio_put(GL_GP, 0);
                     gpio_put(RL_GP, 0);
-                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP)){}
+                    while (!gpio_get(BB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP) && !gpio_get(RB_GP) && !gpio_get(RST_GP))
+                    {
+                    }
                     if (gpio_get(YB_GP))
                     {
                         // Succcess
@@ -710,7 +738,9 @@ void ReactionGame()
                 }
             }
 
-            while (gpio_get(BB_GP) || gpio_get(GB_GP) || gpio_get(YB_GP) || gpio_get(RB_GP)){}
+            while (gpio_get(BB_GP) || gpio_get(GB_GP) || gpio_get(YB_GP) || gpio_get(RB_GP))
+            {
+            }
 
             gpio_put(GL_GP, 0);
             gpio_put(BL_GP, 0);
@@ -726,23 +756,22 @@ void ReactionGame()
             {
                 fastestTime = totalTim;
             }
-            
-                if (totalTim <= ScoreTime)
-                {
-                    sprintf(buf, "Time: %u", totalTim);
-                    score++;
-                    sprintf(buf2, "Score: %u", score);
-                    
-    
-                    // Actual display
-                    drawText(10, 60, buf, ST7735_WHITE, ST7735_BLACK, 2);
-                    sleep_ms(1000);
-                    drawText(10, 100, buf2, ST7735_WHITE, ST7735_BLACK, 2);
-                    sleep_ms(4000);
-                    // Keep 80% of the remaining gap to 200 ms after each success.
-                    ScoreTime = 200000u + (ScoreTime - 200000u) * 4u / 5u;
-                }
-                    else if(totalTim >ScoreTime){
+
+            if (totalTim <= ScoreTime)
+            {
+                sprintf(buf, "Time: %u", totalTim);
+                score++;
+                sprintf(buf2, "Score: %u", score);
+
+                // Actual display
+                drawText(10, 60, buf, ST7735_WHITE, ST7735_BLACK, 2);
+                sleep_ms(1000);
+                drawText(10, 100, buf2, ST7735_WHITE, ST7735_BLACK, 2);
+                sleep_ms(4000);
+                // Keep 80% of the remaining gap to 200 ms after each success.
+                ScoreTime = 200000u + (ScoreTime - 200000u) * 4u / 5u;
+            }
+            else if(totalTim >ScoreTime){
                 sprintf(buf, "%u", totalTim);
                 sprintf(buf2, "%u", ScoreTime);
                 drawText(10, 60, "Your Time:", ST7735_WHITE, ST7735_BLACK, 2);
@@ -752,82 +781,85 @@ void ReactionGame()
                 sleep_ms(4000);
                 wrong = true;
             }
-                else
-                {
-                    wrong = true;
-                }
-    
-                if (score >= 25 && !wrong)
-                {
-                    // Display a win screen
-                    drawText(10, 60, "Congradulations", ST7735_WHITE, ST7735_BLACK, 2);
-                    drawText(10, 80, "You Win!", ST7735_WHITE, ST7735_BLACK, 2);
-    
-                    sleep_ms(500);
-    
-                    sprintf(buf, "%u", fastestTime);
-                    sprintf(buf2, "%u", slowestTime);
-    
-                    drawText(5, 100, "Fastest Time:", ST7735_WHITE, ST7735_BLACK, 1);
-                    drawText(5, 110, buf, ST7735_WHITE, ST7735_BLACK, 1);
-    
-                    sleep_ms(500);
-    
-                    drawText(5, 140, "Slowest Time:", ST7735_WHITE, ST7735_BLACK, 1);
-                    drawText(5, 150, buf2, ST7735_WHITE, ST7735_BLACK, 1);
-    
-                    sleep_ms(5000);
-    
-                    started = false;
-                    // Go back to main menu
-                }
-                else if (wrong)
-                {
-                    drawText(10, 60, "Too Bad", ST7735_WHITE, ST7735_BLACK, 2);
-                    drawText(10, 80, "You Lost!", ST7735_WHITE, ST7735_BLACK, 2);
-    
-                    sleep_ms(500);
-    
-                    sprintf(buf, "%u", fastestTime);
-                    sprintf(buf2, "%u", slowestTime);
-    
-                    drawText(5, 100, "Fastest Time:", ST7735_WHITE, ST7735_BLACK, 1);
-                    drawText(5, 110, buf, ST7735_WHITE, ST7735_BLACK, 1);
-    
-                    sleep_ms(500);
-    
-                    drawText(5, 140, "Slowest Time:", ST7735_WHITE, ST7735_BLACK, 1);
-                    drawText(5, 150, buf2, ST7735_WHITE, ST7735_BLACK, 1);
-    
-                    sleep_ms(5000);
-    
-                    started = false;
-                }
+            else
+            {
+                wrong = true;
+            }
+
+            if (score >= 25 && !wrong)
+            {
+                // Display a win screen
+                drawText(10, 60, "Congradulations", ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 80, "You Win!", ST7735_WHITE, ST7735_BLACK, 2);
+
+                sleep_ms(500);
+
+                sprintf(buf, "%u", fastestTime);
+                sprintf(buf2, "%u", slowestTime);
+
+                drawText(5, 100, "Fastest Time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(5, 110, buf, ST7735_WHITE, ST7735_BLACK, 1);
+
+                sleep_ms(500);
+
+                drawText(5, 140, "Slowest Time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(5, 150, buf2, ST7735_WHITE, ST7735_BLACK, 1);
+
+                sleep_ms(5000);
+
+                started = false;
+                // Go back to main menu
+            }
+            else if (wrong)
+            {
+                drawText(10, 60, "Too Bad", ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 80, "You Lost!", ST7735_WHITE, ST7735_BLACK, 2);
+
+                sleep_ms(500);
+
+                sprintf(buf, "%u", fastestTime);
+                sprintf(buf2, "%u", slowestTime);
+
+                drawText(5, 100, "Fastest Time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(5, 110, buf, ST7735_WHITE, ST7735_BLACK, 1);
+
+                sleep_ms(500);
+
+                drawText(5, 140, "Slowest Time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(5, 150, buf2, ST7735_WHITE, ST7735_BLACK, 1);
+
+                sleep_ms(5000);
+
+                started = false;
             }
         }
     }
+}
 
-
-void hiScores(){
+void hiScores()
+{
     fillScreen(ST7735_BLACK);
-        drawText(5, 10, "High Scores", ST7735_WHITE, ST7735_BLACK, 1);
-        drawText(5, 20, "Simon Cowell", ST7735_YELLOW, ST7735_BLACK, 1);
-        sprintf(buf, "Score: %d", SHigh);
-        drawText(5, 30, buf, ST7735_YELLOW, ST7735_BLACK, 1);
-        drawText(5, 50, "Eduardo Bros", ST7735_RED, ST7735_BLACK, 1);
-        sprintf(buf, "Score: %d", THigh);
-        drawText(5, 60, buf, ST7735_RED, ST7735_BLACK, 1);
-        drawText(5, 80, "Monkey Kong", ST7735_GREEN, ST7735_BLACK, 1);
-        sprintf(buf, "Score: %d", RHigh);
-        drawText(5, 90, buf, ST7735_GREEN, ST7735_BLACK, 1);
-        drawText(5, 110, "Legend of Triangle", ST7735_BLUE, ST7735_BLACK, 1);
-        sprintf(buf, "Score: %d", LHigh);
-        drawText(5, 120, buf, ST7735_BLUE, ST7735_BLACK, 1);
-        while (!gpio_get(RST_GP)){}
-        if(gpio_get(RST_GP)){
-            fillScreen(ST7735_BLACK);
-            return;
-        }
+    drawText(5, 10, "High Scores", ST7735_WHITE, ST7735_BLACK, 1);
+    drawText(5, 20, "Simon Cowell", ST7735_YELLOW, ST7735_BLACK, 1);
+    sprintf(buf, "Score: %d", SHigh);
+    drawText(5, 30, buf, ST7735_YELLOW, ST7735_BLACK, 1);
+    drawText(5, 50, "Eduardo Bros", ST7735_RED, ST7735_BLACK, 1);
+    sprintf(buf, "Score: %d", THigh);
+    drawText(5, 60, buf, ST7735_RED, ST7735_BLACK, 1);
+    drawText(5, 80, "Monkey Kong", ST7735_GREEN, ST7735_BLACK, 1);
+    sprintf(buf, "Score: %d", RHigh);
+    drawText(5, 90, buf, ST7735_GREEN, ST7735_BLACK, 1);
+    drawText(5, 110, "Legend of Triangle", ST7735_BLUE, ST7735_BLACK, 1);
+    sprintf(buf, "Score: %d", LHigh);
+    drawText(5, 120, buf, ST7735_BLUE, ST7735_BLACK, 1);
+    while (!gpio_get(RST_GP))
+    {
+    }
+    if (gpio_get(RST_GP))
+    {
+        fillScreen(ST7735_BLACK);
+        return;
+    }
 }
 
 // Include the button timing game here
@@ -854,6 +886,10 @@ int main()
     TFT_BlackTab_Initialize();
     setTextWrap(true);
     fillScreen(ST7735_BLACK);
+    drawText(5, 10, "Welcome to", ST7735_WHITE, ST7735_BLACK, 1);
+    drawText(5, 20, "RECREATION LAD", ST7735_WHITE, ST7735_BLACK, 1);
+    drawText(5, 50, "Press any button to start", ST7735_WHITE, ST7735_BLACK, 1);
+    while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP)&& !gpio_get(RST_GP)){}
     srand((uint)time_us_32);
     while (true)
     {
