@@ -380,7 +380,7 @@ void mainSimon()
             fillScreen(ST7735_BLACK);
         }
         // print round
-        if (round >= 5)
+        if (round >= 50 && !wrong)
         {
             drawText(5, 50, "Just Kidding!", ST7735_CYAN, ST7735_BLACK, 1);
             drawText(5, 60, "You Win!", ST7735_CYAN, ST7735_BLACK, 2);
@@ -572,7 +572,7 @@ void timinSimon()
             sleep_ms(800);
         }
         // print round
-        if (round == 25)
+        if (round >= 25 && !wrong)
         {
             fillScreen(ST7735_BLACK);
             drawText(5, 50, "Gee Willikers!", ST7735_CYAN, ST7735_BLACK, 1);
