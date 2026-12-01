@@ -364,10 +364,11 @@ void mainSimon()
             fillScreen(ST7735_BLACK);
         }
         // print round
-        if (round == 50)
+        if (round >= 5)
         {
-            drawText(5, 50, "Great Job, You're a Wizard!", ST7735_CYAN, ST7735_BLACK, 1);
-            sleep_ms(1000);
+            drawText(5, 50, "Just Kidding!", ST7735_CYAN, ST7735_BLACK, 1);
+            drawText(5, 60, "You Win!", ST7735_CYAN, ST7735_BLACK, 2);
+            sleep_ms(5000);
             fillScreen(ST7735_BLACK);
             SHigh = 50;
             return;
