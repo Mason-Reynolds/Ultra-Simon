@@ -776,10 +776,10 @@ void ReactionGame()
             else if(totalTim >ScoreTime){
                 sprintf(buf, "%u", totalTim);
                 sprintf(buf2, "%u", ScoreTime);
-                drawText(10, 60, "Your Time:", ST7735_WHITE, ST7735_BLACK, 2);
-                drawText(10, 80, buf, ST7735_WHITE, ST7735_BLACK, 2);
-                drawText(10, 100, "Expected Time:", ST7735_WHITE, ST7735_BLACK, 2);
-                drawText(10, 120, buf2, ST7735_WHITE, ST7735_BLACK, 2);
+                drawText(10, 60, "Your Time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(10, 80, buf, ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(10, 100, "Expected Time:", ST7735_WHITE, ST7735_BLACK, 1);
+                drawText(10, 120, buf2, ST7735_WHITE, ST7735_BLACK, 1);
                 sleep_ms(4000);
                 wrong = true;
             }
@@ -791,6 +791,7 @@ void ReactionGame()
             if (score >= 25 && !wrong)
             {
                 // Display a win screen
+                fillScreen(ST7735_BLACK);
                 drawText(10, 60, "Congradulations", ST7735_WHITE, ST7735_BLACK, 2);
                 drawText(10, 80, "You Win!", ST7735_WHITE, ST7735_BLACK, 2);
 
@@ -814,6 +815,7 @@ void ReactionGame()
             }
             else if (wrong)
             {
+                fillScreen(ST7735_BLACK);
                 drawText(10, 60, "Too Bad", ST7735_WHITE, ST7735_BLACK, 2);
                 drawText(10, 80, "You Lost!", ST7735_WHITE, ST7735_BLACK, 2);
 
@@ -837,6 +839,7 @@ void ReactionGame()
         }
     }
 }
+
 
 void hiScores()
 {
