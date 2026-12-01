@@ -184,7 +184,8 @@ void mainSimon()
     sleep_ms(100);
     drawText(5, 50, "COWELL!", ST7735_CYAN, ST7735_BLACK, 2);
     sleep_ms(500);
-    drawText(5, 70, "Press any button to play.", ST7735_MAGENTA, ST7735_BLACK, 1);
+    drawText(5, 70, "Press almost any", ST7735_MAGENTA, ST7735_BLACK, 1);
+    drawText(5, 80, "button to play", ST7735_MAGENTA, ST7735_BLACK, 1);
 
     while (!gpio_get(BB_GP) && !gpio_get(RB_GP) && !gpio_get(GB_GP) && !gpio_get(YB_GP))
     {
